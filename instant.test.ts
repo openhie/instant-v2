@@ -134,6 +134,17 @@ describe('walkDependencyTree', () => {
 })
 
 describe('concurrentifyAction', () => {
+  it.each([0, -1, 1.5, NaN, Infinity])(
+    'rejects invalid concurrency %s before scheduling actions',
+    (limit) => {
+      const action = jest.fn(async () => {})
+      expect(() => concurrentifyAction(action, limit)).toThrow(
+        'Concurrency must be a positive integer'
+      )
+      expect(action).not.toHaveBeenCalled()
+    }
+  )
+
   it('executes actions concurrently up to the specified limit', async () => {
     const action = jest
       .fn()

@@ -170,6 +170,10 @@ export const concurrentifyAction = (
   action: (id: string) => Promise<void>,
   maxConcurrentActions: number
 ) => {
+  if (!Number.isInteger(maxConcurrentActions) || maxConcurrentActions < 1) {
+    throw new RangeError('Concurrency must be a positive integer')
+  }
+
   const idToPromiseMap: Map<string, Promise<void>> = new Map()
   const activePromises: Promise<void>[] = []
 
